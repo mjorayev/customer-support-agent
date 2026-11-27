@@ -1,0 +1,98 @@
+{
+  "environment": "local SQLite + injected faults; no AWS calls or LLM",
+  "results": {
+    "order": {
+      "ok": true,
+      "data": {
+        "order_id": "123",
+        "customer_id": "customer-001",
+        "status": "delayed",
+        "reason": "Carrier weather disruption",
+        "paid_cents": 200000
+      }
+    },
+    "customer": {
+      "ok": true,
+      "data": {
+        "customer_id": "customer-001",
+        "name": "Demo Customer",
+        "tier": "standard"
+      }
+    },
+    "allow_1000": {
+      "ok": true,
+      "data": {
+        "refund_id": "rf_63ec55baa3e35a602367",
+        "customer_id": "customer-001",
+        "order_id": "123",
+        "amount_cents": 100000,
+        "idempotency_key": "operation-123",
+        "status": "recorded_demo_refund"
+      }
+    },
+    "idempotent_replay": {
+      "ok": true,
+      "data": {
+        "refund_id": "rf_63ec55baa3e35a602367",
+        "customer_id": "customer-001",
+        "order_id": "123",
+        "amount_cents": 100000,
+        "idempotency_key": "operation-123",
+        "status": "recorded_demo_refund"
+      }
+    },
+    "deny_5000": {
+      "ok": false,
+      "code": "POLICY_DENY",
+      "message": "Refund exceeds USD 1,000",
+      "retryable": false
+    },
+    "invalid_parameters": {
+      "ok": false,
+      "code": "INVALID_PARAMETERS",
+      "message": "Amount must be positive integer USD cents",
+      "retryable": false
+    },
+    "wrong_tool": {
+      "ok": false,
+      "code": "WRONG_TOOL",
+      "message": "Unknown tool",
+      "retryable": false
+    },
+    "memory_two_sessions": {
+      "session_b": "eu-west-1"
+    },
+    "tool_timeout": {
+      "result": {
+        "ok": true,
+        "data": {
+          "refund_id": "rf_5e453d32564b81d35e8c",
+          "customer_id": "customer-001",
+          "order_id": "125",
+          "amount_cents": 50000,
+          "idempotency_key": "TOOL_TIMEOUT",
+          "status": "recorded_demo_refund"
+        }
+      },
+      "attempts": 2
+    },
+    "http_500": {
+      "result": {
+        "ok": true,
+        "data": {
+          "refund_id": "rf_aec4a30e7e913a3f892c",
+          "customer_id": "customer-001",
+          "order_id": "126",
+          "amount_cents": 50000,
+          "idempotency_key": "HTTP_500",
+          "status": "recorded_demo_refund"
+        }
+      },
+      "attempts": 2
+    },
+    "llm_loop": {
+      "code": "LLM_LOOP"
+    },
+    "ledger_count": 3
+  }
+}

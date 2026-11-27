@@ -1,0 +1,12 @@
+{"event": "tool_success", "span_id": "c98b25366b34aed1", "tool": "check_order", "trace_id": "dca115e2ca486153bac5fb62172831a1"}
+{"event": "tool_success", "span_id": "a88571e32fbb8892", "tool": "get_customer", "trace_id": "ce36a9e9cb8492e73cffabc03bbcf67c"}
+{"event": "tool_success", "span_id": "0522622c07d16a35", "tool": "refund_customer", "trace_id": "b83aeaf08ab2931e4cf7bb47508d9d26"}
+{"event": "tool_success", "span_id": "d26fd465451fd4bc", "tool": "refund_customer", "trace_id": "1963c0fa4c8f25df57d30912afac8a6a"}
+{"code": "POLICY_DENY", "event": "tool_failure", "span_id": "ce4cd150519b99eb", "tool": "refund_customer", "trace_id": "c886a7f0414b44d9d62111322588b923"}
+{"code": "INVALID_PARAMETERS", "event": "tool_failure", "span_id": "f0a2fc79270d2f77", "tool": "refund_customer", "trace_id": "00e20ecbdd258f922c5bacc44c998c98"}
+{"code": "WRONG_TOOL", "event": "tool_failure", "span_id": "0296360d67c53383", "tool": "unknown", "trace_id": "110040d7a582c460bf9e5922b7eaf120"}
+{"attempt": 1, "code": "TOOL_TIMEOUT", "event": "attempt_failed", "retryable": true, "span_id": "ed8d3d37612f70cd", "trace_id": "ebababf914ca9e57fe4dc6bf0c08ce04"}
+{"event": "tool_success", "span_id": "ffcabae252c874ba", "tool": "refund_customer", "trace_id": "ebababf914ca9e57fe4dc6bf0c08ce04"}
+{"attempt": 1, "code": "HTTP_500", "event": "attempt_failed", "retryable": true, "span_id": "6bc75a81c63e89d0", "trace_id": "8510530c53655a73553d5a547a323033"}
+{"event": "tool_success", "span_id": "a00d3da5575e7e26", "tool": "refund_customer", "trace_id": "8510530c53655a73553d5a547a323033"}
+{"code": "LLM_LOOP", "event": "loop_stopped", "span_id": "742df86a9ee9b7e3", "trace_id": "9cc006f52e5bb54851f91efe06daeef8"}

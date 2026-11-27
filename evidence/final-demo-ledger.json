@@ -1,0 +1,20 @@
+{
+  "ORDER#customer-001#123": {
+    "pk": {
+      "S": "ORDER#customer-001#123"
+    },
+    "body": {
+      "S": "{\"amount_cents\": 100000, \"customer_id\": \"customer-001\", \"idempotency_key\": \"operation-123\", \"order_id\": \"123\", \"refund_id\": \"rf_63ec55baa3e35a602367\", \"status\": \"recorded_demo_refund\"}"
+    }
+  },
+  "ORDER#customer-001#129": {
+    "pk": {
+      "S": "ORDER#customer-001#129"
+    },
+    "body": {
+      "S": "{\"amount_cents\": 75000, \"customer_id\": \"customer-001\", \"idempotency_key\": \"abb70a34a118da5805f09cd6bd5e5777874eea0c918249fbca0be727488e96cc\", \"order_id\": \"129\", \"refund_id\": \"rf_3f5add5b4ea06986b2a7\", \"status\": \"recorded_demo_refund\"}"
+    }
+  },
+  "ORDER#customer-001#126": {},
+  "OP#customer-001#41e05c48ab0bb70d45d631acc24b78620d7b6f5d190e02a95788d82714fad678": {}
+}

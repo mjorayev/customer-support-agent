@@ -1,0 +1,7 @@
+{
+  "scenario": "UNAUTHORIZED_PRINCIPAL",
+  "caller": "arn:aws:iam::092004973088:root",
+  "amount_cents": 100000,
+  "http_status": 200,
+  "response": "{\"jsonrpc\":\"2.0\",\"id\":\"70e02a9d-7321-4a7a-9cef-d855b64c88a9\",\"error\":{\"code\":-32002,\"message\":\"Tool Execution Denied: Tool call not allowed due to policy enforcement [No policy applies to the request (denied by default).]\"}}"
+}

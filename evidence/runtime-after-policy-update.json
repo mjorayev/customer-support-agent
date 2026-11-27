@@ -1,0 +1,4 @@
+{
+  "response": "The refund has been successfully processed. Here are the details:\n\n- **Order ID:** 123\n- **Refund Amount:** $1,000.00 USD (100,000 cents)\n- **Refund ID:** rf_63ec55baa3e35a602367\n- **Customer ID:** customer-001\n- **Status:** Recorded\n\nThe refund of exactly $1,000.00 for order 123 has been recorded successfully.\n",
+  "operation_key": "operation-123"
+}

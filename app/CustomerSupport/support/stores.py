@@ -2,6 +2,7 @@
 import hashlib
 import json
 import sqlite3
+from contextlib import closing
 from support.core import Failure
 
 
@@ -16,11 +17,12 @@ def replay(previous, expected):
 class SQLiteLedger:
     def __init__(self, path):
         self.path = str(path)
-        with sqlite3.connect(self.path) as db:
+        with closing(sqlite3.connect(self.path)) as db, db:
             db.execute('CREATE TABLE IF NOT EXISTS refunds (customer TEXT, operation TEXT, order_id TEXT, body TEXT, PRIMARY KEY(customer, operation), UNIQUE(customer, order_id))')
     def refund(self, customer, order_id, amount_cents, idempotency_key):
         expected = record(customer, order_id, amount_cents, idempotency_key)
-        with sqlite3.connect(self.path, timeout=5) as db:
+        
+        with closing(sqlite3.connect(self.path, timeout=5)) as db, db:
             db.execute('BEGIN IMMEDIATE')
             row = db.execute('SELECT body FROM refunds WHERE customer=? AND operation=?', (customer, idempotency_key)).fetchone()
             if row:
@@ -31,7 +33,7 @@ class SQLiteLedger:
                 raise Failure('ALREADY_REFUNDED', 'Order already refunded') from exc
         return expected
     def count(self):
-        with sqlite3.connect(self.path) as db:
+        with closing(sqlite3.connect(self.path)) as db, db:
             return db.execute('SELECT COUNT(*) FROM refunds').fetchone()[0]
 
 class DynamoLedger:

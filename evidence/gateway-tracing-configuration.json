@@ -1,0 +1,26 @@
+{
+  "source": {
+    "name": "CustomerSupport-gateway-traces-source",
+    "arn": "arn:aws:logs:us-east-1:092004973088:delivery-source:CustomerSupport-gateway-traces-source",
+    "resourceArns": [
+      "arn:aws:bedrock-agentcore:us-east-1:092004973088:gateway/customersupport-support-gateway-mm88cbw9g3"
+    ],
+    "service": "bedrock-agentcore",
+    "logType": "TRACES"
+  },
+  "destination": {
+    "name": "CustomerSupport-gateway-traces-destination",
+    "arn": "arn:aws:logs:us-east-1:092004973088:delivery-destination:CustomerSupport-gateway-traces-destination",
+    "deliveryDestinationType": "XRAY",
+    "deliveryDestinationConfiguration": {
+      "destinationResourceArn": ""
+    }
+  },
+  "delivery": {
+    "id": "UgOnBbgT2blsmPF9",
+    "arn": "arn:aws:logs:us-east-1:092004973088:delivery:UgOnBbgT2blsmPF9",
+    "deliverySourceName": "CustomerSupport-gateway-traces-source",
+    "deliveryDestinationArn": "arn:aws:logs:us-east-1:092004973088:delivery-destination:CustomerSupport-gateway-traces-destination",
+    "deliveryDestinationType": "XRAY"
+  }
+}

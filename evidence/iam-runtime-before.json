@@ -1,0 +1,124 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Action": [
+        "bedrock:CountTokens",
+        "bedrock:InvokeModel",
+        "bedrock:InvokeModelWithResponseStream"
+      ],
+      "Resource": [
+        "arn:aws:bedrock:*:092004973088:inference-profile/*",
+        "arn:aws:bedrock:*::foundation-model/*"
+      ],
+      "Effect": "Allow"
+    },
+    {
+      "Action": [
+        "logs:DescribeLogGroups",
+        "xray:PutTelemetryRecords",
+        "xray:PutTraceSegments"
+      ],
+      "Resource": "*",
+      "Effect": "Allow"
+    },
+    {
+      "Action": [
+        "logs:CreateLogGroup",
+        "logs:CreateLogStream",
+        "logs:DescribeLogStreams",
+        "logs:FilterLogEvents",
+        "logs:GetLogEvents",
+        "logs:PutLogEvents",
+        "logs:PutResourcePolicy"
+      ],
+      "Resource": "arn:aws:logs:us-east-1:092004973088:log-group:/aws/bedrock-agentcore/runtimes/*",
+      "Effect": "Allow"
+    },
+    {
+      "Action": [
+        "bedrock-agentcore:CreateConfigurationBundle",
+        "bedrock-agentcore:DeleteConfigurationBundle",
+        "bedrock-agentcore:GetConfigurationBundle",
+        "bedrock-agentcore:GetConfigurationBundleVersion",
+        "bedrock-agentcore:ListConfigurationBundleVersions",
+        "bedrock-agentcore:ListConfigurationBundles",
+        "bedrock-agentcore:UpdateConfigurationBundle"
+      ],
+      "Resource": "arn:aws:bedrock-agentcore:*:*:configuration-bundle/*",
+      "Effect": "Allow"
+    },
+    {
+      "Condition": {
+        "StringLike": {
+          "bedrock-agentcore:namespace": [
+            "/users/*/preferences",
+            "/users/*/facts"
+          ]
+        }
+      },
+      "Action": [
+        "bedrock-agentcore:ListMemoryRecords",
+        "bedrock-agentcore:RetrieveMemoryRecords"
+      ],
+      "Resource": "arn:aws:bedrock-agentcore:us-east-1:092004973088:memory/CustomerSupport_CustomerSupportMemory-e5yn1OCoyV",
+      "Effect": "Allow"
+    },
+    {
+      "Condition": {
+        "StringLike": {
+          "bedrock-agentcore:namespacePath": [
+            "/users/*/preferences",
+            "/users/*/facts"
+          ]
+        }
+      },
+      "Action": [
+        "bedrock-agentcore:ListMemoryRecords",
+        "bedrock-agentcore:RetrieveMemoryRecords"
+      ],
+      "Resource": "arn:aws:bedrock-agentcore:us-east-1:092004973088:memory/CustomerSupport_CustomerSupportMemory-e5yn1OCoyV",
+      "Effect": "Allow"
+    },
+    {
+      "Action": [
+        "bedrock-agentcore:CreateEvent",
+        "bedrock-agentcore:DeleteEvent",
+        "bedrock-agentcore:DeleteMemoryRecord",
+        "bedrock-agentcore:GetEvent",
+        "bedrock-agentcore:GetMemory",
+        "bedrock-agentcore:GetMemoryRecord",
+        "bedrock-agentcore:ListActors",
+        "bedrock-agentcore:ListEvents",
+        "bedrock-agentcore:ListSessions"
+      ],
+      "Resource": "arn:aws:bedrock-agentcore:us-east-1:092004973088:memory/CustomerSupport_CustomerSupportMemory-e5yn1OCoyV",
+      "Effect": "Allow"
+    },
+    {
+      "Action": [
+        "bedrock-agentcore:CreateWorkloadIdentity",
+        "bedrock-agentcore:GetApiKeyCredential",
+        "bedrock-agentcore:GetResourceApiKey",
+        "bedrock-agentcore:GetResourceOauth2Token",
+        "bedrock-agentcore:GetWorkloadAccessTokenForUserId"
+      ],
+      "Resource": [
+        "arn:aws:bedrock-agentcore:*:092004973088:apikeycredentialprovider/*",
+        "arn:aws:bedrock-agentcore:*:092004973088:token-vault/*",
+        "arn:aws:bedrock-agentcore:*:092004973088:workload-identity-directory/*"
+      ],
+      "Effect": "Allow"
+    },
+    {
+      "Action": "secretsmanager:GetSecretValue",
+      "Resource": "arn:aws:secretsmanager:*:092004973088:secret:bedrock-agentcore-identity!*",
+      "Effect": "Allow"
+    },
+    {
+      "Action": "bedrock-agentcore:InvokeGateway",
+      "Resource": "arn:aws:bedrock-agentcore:us-east-1:092004973088:gateway/customersupport-support-gateway-mm88cbw9g3",
+      "Effect": "Allow"
+    }
+  ]
+}

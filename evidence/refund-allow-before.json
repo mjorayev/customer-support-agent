@@ -1,0 +1,38 @@
+{
+  "ResponseMetadata": {
+    "RequestId": "63a5315e-f660-456f-971b-6fe896a8ce06",
+    "HTTPStatusCode": 200,
+    "HTTPHeaders": {
+      "x-amzn-requestid": "63a5315e-f660-456f-971b-6fe896a8ce06",
+      "x-amzn-remapped-x-amzn-requestid": "63a5315e-f660-456f-971b-6fe896a8ce06",
+      "access-control-allow-origin": "*",
+      "strict-transport-security": "max-age=31536000; includeSubDomains",
+      "x-amzn-remapped-content-length": "761",
+      "x-amzn-remapped-connection": "keep-alive",
+      "x-amz-apigw-id": "Hfm17GLDIAMEIgw=",
+      "vary": "origin, access-control-request-method, access-control-request-headers",
+      "access-control-expose-headers": "x-amzn-errortype,x-amzn-requestid,x-amzn-errormessage,x-amzn-trace-id,x-amz-apigw-id,date",
+      "x-amzn-trace-id": "Root=1-6b0951bf-73d3011f3a70ea232187e632",
+      "x-amzn-remapped-date": "Fri, 27 Nov 2026 09:47:43 GMT",
+      "content-type": "application/json",
+      "content-length": "761",
+      "connection": "keep-alive",
+      "date": "Fri, 27 Nov 2026 09:47:42 GMT"
+    },
+    "RetryAttempts": 0
+  },
+  "policyId": "RefundAllow-acqecylra1",
+  "name": "RefundAllow",
+  "policyEngineId": "CustomerSupport_SupportPolicyEngine-z2s4f289n3",
+  "createdAt": "2026-11-27 09:02:33.422438+00:00",
+  "updatedAt": "2026-11-27 09:02:56.698560+00:00",
+  "policyArn": "arn:aws:bedrock-agentcore:us-east-1:092004973088:policy-engine/CustomerSupport_SupportPolicyEngine-z2s4f289n3/policy/RefundAllow-acqecylra1",
+  "status": "ACTIVE",
+  "enforcementMode": "ACTIVE",
+  "definition": {
+    "policy": {
+      "statement": "permit(principal, action == AgentCore::Action::\"Support___refund_customer\", resource == AgentCore::Gateway::\"arn:aws:bedrock-agentcore:us-east-1:092004973088:gateway/customersupport-support-gateway-mm88cbw9g3\") when { context.input.amount_cents > 0 && context.input.amount_cents <= 100000 };"
+    }
+  },
+  "statusReasons": []
+}

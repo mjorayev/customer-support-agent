@@ -18,3 +18,11 @@ agentcore/cdk/cdk.out/
 *.pem
 *.key
 *.p12
+.omni/
+.claude/
+.github/
+.cursor/
+.kiro/
+.agents/
+.env.omni
+.omni/collector.json

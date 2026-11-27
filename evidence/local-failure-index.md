@@ -1,11 +1,11 @@
-# Original archive offline trace index
-These are actual IDs from the original Ollama archive run, not AWS traces.
-Regenerate evidence on the Git checkout with scripts.local_evidence.
+# Current offline failure trace index
 
-| Failure | Trace ID | Span ID | Root cause |
+Generated from the current checkout’s local fault-injection evidence, not AWS traces.
+
+| Failure | Trace ID | Failure span ID | Cause |
 |---|---|---|---|
-| TOOL_TIMEOUT | bb2b3170206818c7bb68a250b2da9072 | 19873dde02b71421 | Injected response loss after commit |
-| HTTP_500 | d221fe492cb7e728d2ffcbcbc3f50d33 | 53b35ad00443e874 | Injected transient failure after commit |
-| INVALID_PARAMETERS | 67a5bbc37f85ced396c4c7485f437763 | 425e5074184a7368 | String instead of integer amount |
-| WRONG_TOOL | 19b3f2269ee7f3b7a63451c2a2675f44 | 9640d10f0358c6fe | Unknown tool name |
-| LLM_LOOP | 4c66347de2b26f4aacb2b14e5f84b09f | bb92fc4589d31dae | Model-call budget exceeded |
+| TOOL_TIMEOUT | `ebababf914ca9e57fe4dc6bf0c08ce04` | `ed8d3d37612f70cd` | Injected lost response after commit; retry |
+| HTTP_500 | `8510530c53655a73553d5a547a323033` | `6bc75a81c63e89d0` | Injected transient error after commit; retry |
+| INVALID_PARAMETERS | `00e20ecbdd258f922c5bacc44c998c98` | `f0a2fc79270d2f77` | Non-integer refund amount |
+| WRONG_TOOL | `110040d7a582c460bf9e5922b7eaf120` | `0296360d67c53383` | Unknown tool |
+| LLM_LOOP | `9cc006f52e5bb54851f91efe06daeef8` | `742df86a9ee9b7e3` | Model-call budget exceeded |

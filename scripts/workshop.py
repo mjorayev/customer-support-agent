@@ -130,8 +130,14 @@ def prepare(session):
     # BYO avoids generating a Bedrock model template or requiring a dummy API key.
     cli('create','--name','CustomerSupport','--no-agent','--skip-git',cwd=WORK.parent)
     sync()
-    cli('add','agent','--name','CustomerSupport','--type','byo','--code-location','app/CustomerSupport',
-        '--entrypoint','main.py','--language','Python','--network-mode','PUBLIC','--authorizer-type','AWS_IAM')
+    cli('add','agent','--name','CustomerSupport','--type','byo',
+    '--code-location','app/CustomerSupport',
+    '--entrypoint','main.py',
+    '--language','Python',
+    '--framework','Strands',
+    '--model-provider','Bedrock',
+    '--network-mode','PUBLIC',
+    '--authorizer-type','AWS_IAM')
     cli('add','memory','--name','CustomerSupportMemory','--strategies','USER_PREFERENCE,SEMANTIC','--expiry','30')
     # Fix namespace templates explicitly rather than rely on implicit defaults.
     spec = WORK/'agentcore/agentcore.json'
@@ -154,31 +160,105 @@ def prepare(session):
 
 
 def find_named(control, operation, collection, name):
-    method = getattr(control,operation)
+    method = getattr(control, operation)
     params = {}
-    found = []
+    exact = []
+    candidates = []
+
+    def normalize(value):
+        return ''.join(c.lower() for c in value if c.isalnum())
+
     while True:
         result = method(**params)
-        found.extend(x for x in result[collection] if x.get('name')==name or x.get('agentRuntimeName')==name)
-        if not result.get('nextToken'): break
-        params['nextToken']=result['nextToken']
-    if len(found)!=1: raise RuntimeError(f'Expected one {name}; found {len(found)}')
+
+        for item in result[collection]:
+            actual = item.get('name') or item.get('agentRuntimeName') or ''
+
+            if actual == name:
+                exact.append(item)
+            elif normalize(actual).endswith(normalize(name)):
+                candidates.append(item)
+
+        if not result.get('nextToken'):
+            break
+
+        params['nextToken'] = result['nextToken']
+
+    found = exact or candidates
+
+    if len(found) != 1:
+        raise RuntimeError(
+            f'Expected one {name}; found {len(found)}'
+        )
+
     return found[0]
 
 
 def policies(session):
     control = session.client('bedrock-agentcore-control')
-    summary = find_named(control,'list_gateways','items',GATEWAY)
-    gateway = control.get_gateway(gatewayIdentifier=summary['gatewayId'])
-    arn = gateway['gatewayArn']
-    directory = WORK/'policies'; directory.mkdir(exist_ok=True)
-    for name,path in [('ReadOrder','read-order.cedar'),('ReadCustomer','read-customer.cedar'),('RefundAllow','refund.cedar'),('RefundDeny','deny.cedar')]:
-        text=(ROOT/'policies'/path).read_text().replace('__GATEWAY_ARN__',arn)
-        (directory/path).write_text(text)
-        cli('add','policy','--name',name,'--engine',ENGINE,'--source',f'policies/{path}')
-    cli('validate')
-    print('Policies registered in local config. Run deploy again to enforce.')
 
+    summary = find_named(
+        control, 'list_gateways', 'items', GATEWAY
+    )
+
+    gateway = control.get_gateway(
+        gatewayIdentifier=summary['gatewayId']
+    )
+
+    arn = gateway['gatewayArn']
+
+    runtime_summary = find_named(
+        control,
+        'list_agent_runtimes',
+        'agentRuntimes',
+        'CustomerSupport'
+    )
+
+    runtime = control.get_agent_runtime(
+        agentRuntimeId=runtime_summary['agentRuntimeId']
+    )
+
+    role_arn = runtime['roleArn']
+    partition = role_arn.split(':')[1]
+    account = role_arn.split(':')[4]
+    role_name = role_arn.rsplit('/', 1)[-1]
+
+    principal = (
+        f'arn:{partition}:sts::{account}:'
+        f'assumed-role/{role_name}'
+    )
+
+    directory = WORK / 'policies'
+    directory.mkdir(exist_ok=True)
+
+    definitions = [
+        ('ReadOrder', 'read-order.cedar'),
+        ('ReadCustomer', 'read-customer.cedar'),
+        ('RefundAllow', 'refund.cedar'),
+        ('RefundDeny', 'deny.cedar')
+    ]
+
+    for name, path in definitions:
+        text = (
+            (ROOT / 'policies' / path).read_text()
+            .replace('__GATEWAY_ARN__', arn)
+            .replace('__RUNTIME_PRINCIPAL__', principal)
+        )
+
+        (directory / path).write_text(
+            text, encoding='utf-8'
+        )
+
+        cli(
+            'add', 'policy',
+            '--name', name,
+            '--engine', ENGINE,
+            '--source', f'policies/{path}'
+        )
+
+    cli('validate')
+
+    print('Policies registered with Runtime principal.')
 
 def main():
     p=argparse.ArgumentParser(); p.add_argument('action',choices=['prepare','sync','deploy','policies','status','cleanup','migrate-ollama']); p.add_argument('--region',default='us-east-1'); args=p.parse_args()
@@ -194,7 +274,25 @@ def main():
         ensure_key_file(); sync(); cli('validate')
         print('Fill the Ollama key in the ignored .env.local before redeploying.')
     elif args.action=='deploy':
-        require_key_file(); cli('deploy','-y')
+        require_key_file()
+        cli('deploy','-y')
+
+        from scripts.harden_runtime import harden_runtime
+
+        control = session.client('bedrock-agentcore-control')
+
+        summary = find_named(
+            control,
+            'list_agent_runtimes',
+            'agentRuntimes',
+            'CustomerSupport'
+        )
+
+        runtime = control.get_agent_runtime(
+            agentRuntimeId=summary['agentRuntimeId']
+        )
+
+        harden_runtime(session, runtime)
     elif args.action=='policies': policies(session)
     elif args.action=='status': cli('status','--json')
     elif args.action=='cleanup':
