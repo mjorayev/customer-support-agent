@@ -1,0 +1,28 @@
+digraph Architecture {
+  graph [rankdir=LR, bgcolor="white", pad=.25, nodesep=.55, ranksep=.65, fontname="Arial", label="Customer Support Agent | Production-like architecture", labelloc=t, fontsize=20];
+  node [shape=box, style="rounded,filled", fillcolor="#EAF2FF", color="#31588B", fontname="Arial", margin=".16,.12"];
+  edge [color="#52647C", fontname="Arial", fontsize=10];
+  caller [label="Trusted demo client\nIAM / temporary credentials", fillcolor="#F3F4F6"];
+  subgraph cluster_aws {label="AWS account / region"; color="#B8C5D5"; style=rounded;
+    runtime [label="AgentCore Runtime\nStrands + loop budget"];
+    identity [label="AgentCore Identity\nOllamaKey provider", fillcolor="#F2EBFA", color="#745195"];
+    memory [label="AgentCore Memory\nStrands Session Manager\nPreference + semantic facts"];
+    gateway [label="AgentCore Gateway\nMCP + IAM SigV4"];
+    policy [label="AgentCore Policy / Cedar\nALLOW ≤ $1,000\nDENY > $1,000", fillcolor="#FDEDE8", color="#A94A31"];
+    lambda [label="AWS Lambda\n3 tools + validation + retry"];
+    db [label="DynamoDB\nAtomic refund ledger", fillcolor="#E7F5EC", color="#377B55"];
+    telemetry [label="CloudWatch / X-Ray / OTel\nTraces, spans, logs", fillcolor="#F2EBFA", color="#745195"];
+    runtime -> identity [label="workload token / key", dir=both]; runtime -> memory [label="read/write"];
+    runtime -> gateway [label="signed MCP"];
+    gateway -> policy [label="authorize", dir=both]; gateway -> lambda [label="allowed only"];
+    lambda -> db [label="atomic transaction"];
+    runtime -> telemetry [style=dashed]; gateway -> telemetry [style=dashed]; lambda -> telemetry [style=dashed];
+  }
+  subgraph cluster_external {label="External provider trust boundary"; color="#D97706"; style=rounded;
+    model [label="Ollama Cloud\nGLM-5.2 / OpenAI API", fillcolor="#FFF4E5", color="#D97706"];
+  }
+  runtime -> model [label="HTTPS inference\nsynthetic prompts + tools"];
+  deployment [label="AgentCore CLI 0.30.0 / CDK\nProvisioning plane", fillcolor="#F3F4F6"];
+  deployment -> runtime [style=dashed, label="deploy"]; deployment -> gateway [style=dashed];
+  caller -> runtime [label="SigV4 invoke"];
+}

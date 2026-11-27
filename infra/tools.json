@@ -1,0 +1,49 @@
+[
+  {
+    "name": "check_order",
+    "description": "Check order status and delay reason",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "order_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "order_id"
+      ]
+    }
+  },
+  {
+    "name": "get_customer",
+    "description": "Read the authenticated demo customer profile",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "required": []
+    }
+  },
+  {
+    "name": "refund_customer",
+    "description": "Record a refund in integer USD cents; use stable operation key",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "order_id": {
+          "type": "string"
+        },
+        "amount_cents": {
+          "type": "integer"
+        },
+        "idempotency_key": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "order_id",
+        "amount_cents",
+        "idempotency_key"
+      ]
+    }
+  }
+]

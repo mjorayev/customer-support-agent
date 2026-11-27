@@ -2,7 +2,7 @@
 
 A Python Strands customer-support agent with three business tools, managed memory, an IAM-secured MCP Gateway, Cedar authorization, and an atomic refund ledger. This is a student adaptation of the official [Getting Started with AgentCore workshop](https://catalog.workshops.aws/agentcore-getting-started/en-US), not the AWS workshop's original code.
 
-![Architecture](docs/architecture.png)
+![Architecture](docs/architecture.svg)
 
 ## Workshop alignment
 
@@ -123,4 +123,4 @@ Verify CloudFormation and AgentCore resources are gone; inspect any remaining Cl
 
 ## Status
 
-34 local tests passed in the authoring environment. Local evidence is real but not cloud evidence. The workshop lab navigation is partly JavaScript-only; the publicly accessible workshop overview and the exact CLI tag documentation were used to reconstruct the workflow. No AWS account, Ollama API key or installed AgentCore CLI/Strands environment was available here, so generated CLI/CDK artifacts, deployment, live model invocation, IAM policies, and cloud traces remain unverified. Model-loader tests use SDK doubles, not network calls. This repository is ready to commit, not certified as already deployed. See [design](docs/design.md), [sources and lab mapping](docs/workshop.md) and [five-minute presentation](docs/presentation.md).
+34 local tests passed on the original archive in the authoring environment. This Git API copy must be re-tested; generate fresh evidence with scripts.local_evidence. Local evidence is not cloud evidence. The workshop lab navigation is partly JavaScript-only; the publicly accessible workshop overview and the exact CLI tag documentation were used to reconstruct the workflow. No AWS account, Ollama API key or installed AgentCore CLI/Strands environment was available here, so generated CLI/CDK artifacts, deployment, live model invocation, IAM policies, and cloud traces remain unverified. Model-loader tests use SDK doubles, not network calls. This repository is ready to commit, not certified as already deployed. See [design](docs/design.md), [sources and lab mapping](docs/workshop.md) and [five-minute presentation](docs/presentation.md).
